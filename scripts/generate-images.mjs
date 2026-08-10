@@ -5,10 +5,11 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const colors = {
-  primary: "#7C3AED",
-  accent: "#F59E0B",
-  light: "#FAFAFA",
-  gray: "#E5E7EB",
+  primary: "#1D4ED8",
+  secondary: "#14B8A6",
+  accent: "#F97316",
+  light: "#F8FAFC",
+  gray: "#E2E8F0",
   white: "#FFFFFF",
 };
 
@@ -22,18 +23,12 @@ function createSvg(width, height, bg, label, sublabel = "", textColor = colors.p
 }
 
 function createLogo() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44" fill="none">
-  <defs>
-    <linearGradient id="logo-mark-bg" x1="2" y1="2" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8B5CF6"/>
-      <stop offset="1" stop-color="#6D28D9"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="2" width="40" height="40" rx="10" fill="url(#logo-mark-bg)"/>
-  <rect x="6" y="30" width="28" height="3.5" rx="1.75" fill="${colors.accent}"/>
-  <text x="20" y="21" text-anchor="middle" dominant-baseline="middle" fill="${colors.white}" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.7">AAM</text>
-  <text x="50" y="19" fill="#6D28D9" font-family="system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.4">AAM Partners</text>
-  <text x="50" y="34" fill="${colors.accent}" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="2.2">LLC</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48" fill="none">
+  <rect x="0" y="4" width="40" height="40" rx="10" fill="${colors.primary}"/>
+  <rect x="28" y="30" width="8" height="8" rx="2" fill="${colors.secondary}"/>
+  <text x="20" y="25" text-anchor="middle" dominant-baseline="middle" fill="${colors.white}" font-family="system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="-0.8">LSA</text>
+  <text x="52" y="20" fill="#172033" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.3">LSA INDUSTRIES</text>
+  <text x="52" y="36" fill="${colors.secondary}" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="2.4">LLC</text>
 </svg>`;
 }
 
@@ -50,7 +45,7 @@ fs.mkdirSync(path.join(root, "logo"), { recursive: true });
 fs.writeFileSync(path.join(root, "logo", "logo.svg"), createLogo());
 
 const heroItems = [
-  { name: "hero-1.svg", label: "Everything Your Home Needs", sub: "All in One Place", bg: "#F3E8FF" },
+  { name: "hero-1.svg", label: "Everything For Everyday Living", sub: "Better Products. Better Everyday.", bg: "#EFF6FF" },
 ];
 fs.mkdirSync(path.join(root, "hero"), { recursive: true });
 heroItems.forEach((item) => {
@@ -58,9 +53,9 @@ heroItems.forEach((item) => {
 });
 
 const bannerItems = [
-  { name: "promo-1.svg", label: "Upgrade Your Living", sub: "Shop Deals", bg: colors.primary, textColor: colors.white },
-  { name: "about.svg", label: "Shopping Made Easy", sub: "AAM Partners LLC", bg: "#F3E8FF" },
-  { name: "featured.svg", label: "Featured Products", sub: "Marketplace Favorites", bg: colors.primary, textColor: colors.white },
+  { name: "promo-1.svg", label: "Upgrade Your Everyday", sub: "Shop The Collection", bg: colors.primary, textColor: colors.white },
+  { name: "about.svg", label: "Better Products. Better Everyday.", sub: "LSA INDUSTRIES LLC", bg: "#EFF6FF" },
+  { name: "featured.svg", label: "Picked For You", sub: "Marketplace Favorites", bg: colors.primary, textColor: colors.white },
 ];
 fs.mkdirSync(path.join(root, "banners"), { recursive: true });
 bannerItems.forEach((item) => {

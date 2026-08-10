@@ -1,28 +1,25 @@
 "use client";
 
-import { dealsEndTime, homepageDealsSlugs } from "@/data/homepage";
+import { homepageTrendingSlugs } from "@/data/homepage";
 import { getProductsBySlugs } from "@/data/products";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { CountdownTimer } from "@/components/ui/countdown-timer";
 import { Carousel } from "@/components/ui/carousel";
 import { ProductCard } from "@/components/product/product-card";
 
 export function DealsOfTheDay() {
-  const deals = getProductsBySlugs(homepageDealsSlugs);
+  const trending = getProductsBySlugs(homepageTrendingSlugs);
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="bg-soft-section/60 py-12 md:py-16">
       <Container>
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <SectionHeading title="Flash Deals" className="mb-0" />
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-medium text-muted-foreground">Ends in:</span>
-            <CountdownTimer endTime={dealsEndTime} />
-          </div>
-        </div>
+        <SectionHeading
+          title="Trending Now"
+          subtitle="Fresh picks customers are loving this week."
+          viewMoreLink="/new-arrivals"
+        />
         <Carousel slidesToShow={4} className="px-8">
-          {deals.map((product) => (
+          {trending.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </Carousel>

@@ -1,17 +1,18 @@
-# AAM Partners LLC
+# LSA INDUSTRIES LLC
 
-A production-quality, reusable ecommerce storefront template built with Next.js App Router, TypeScript, and Tailwind CSS.
+A modern general merchandise marketplace built on the reusable Next.js ecommerce storefront template.
 
-This is the master template for AAM Partners LLC — a general marketplace selling electronics, home essentials, beauty, toys, pet supplies, and more. Duplicate this repository and swap brand assets, colors, and data to launch new stores without rewriting components.
+**Better Products. Better Everyday.**
 
 ## Tech Stack
 
-- **Next.js 15** (App Router)
+- **Next.js 16** (App Router)
+- **React 19**
 - **TypeScript**
 - **Tailwind CSS v4**
 - **shadcn/ui** (Radix primitives)
 - **Lucide Icons**
-- **Framer Motion** (subtle animations)
+- **Framer Motion**
 - **Embla Carousel**
 - **React Context** (cart, wishlist, recently viewed)
 - **localStorage** persistence (no backend)
@@ -30,71 +31,23 @@ npm run build   # Production build
 npm run start   # Start production server
 ```
 
-## Customizing for a New Store
+## Brand
 
-To rebrand this template for a new store, edit **only** these files:
-
-| What to change | Where |
+| Token | Value |
 |---|---|
-| Company name, contact, social | `data/company.ts` |
-| Brand colors | `styles/theme.ts` + `app/globals.css` |
-| Navigation & footer links | `data/navigation.ts` |
-| Categories | `data/categories.ts` |
-| Products | `data/products.ts` |
-| Homepage content | `data/homepage.ts` |
-| Testimonials | `data/testimonials.ts` |
-| Logo | `public/logo/` |
-| Hero images | `public/hero/` |
-| Banners | `public/banners/` |
-| Category images | `public/categories/` |
-| Product images | `public/products/` |
+| Primary | Royal Blue `#1D4ED8` |
+| Secondary | Teal `#14B8A6` |
+| Accent | Warm Orange `#F97316` |
+| Background | `#F8FAFC` |
+| Headings | Plus Jakarta Sans |
+| Body | Inter |
 
-Regenerate placeholder SVGs after changing products:
+## Company
 
-```bash
-node scripts/generate-images.mjs
-```
+- **Name:** LSA INDUSTRIES LLC
+- **Email:** lsaindustriesllc@gmail.com
+- **Address:** 52 Family Ln, New Waverly, TX 77358
 
-## Project Structure
+## Notes
 
-```
-app/                  # Next.js pages (App Router)
-components/
-  navbar/             # Sticky navigation with search
-  footer/             # Four-column footer
-  homepage/           # Homepage sections
-  product/            # Product cards, gallery, quick view
-  cart/               # Cart page
-  checkout/           # Checkout flow
-  shop/               # Shop with filters
-  ui/                 # Reusable UI primitives
-data/                 # All store content (JSON-like TS files)
-lib/                  # Utilities and constants
-hooks/                # Custom React hooks
-context/              # Cart, wishlist, recently viewed
-public/               # Static assets
-styles/               # Theme color tokens
-types/                # TypeScript interfaces
-```
-
-## Features
-
-- Full homepage with 12 sections (hero, categories, deals, best sellers, etc.)
-- Working cart with add/remove/quantity and localStorage persistence
-- Working wishlist with localStorage persistence
-- Live search filtering in navbar and shop page
-- Quick view modal on product cards
-- Product detail page with gallery, accordion, related products
-- Shop page with sidebar filters, sorting, and pagination
-- Checkout with order summary and payment form
-- Fully responsive (mobile, tablet, desktop)
-- 26 products across 6 categories
-
-## Checkout
-
-Use coupon code `SAVE10` on the cart page for a 10% discount.
-
-## Brand Colors
-
-- **Primary:** Royal Purple `#7C3AED`
-- **Accent:** Amber `#F59E0B`
+Login, registration, checkout, and payment remain demo-only. Cart, wishlist, search, filters, and browsing are fully functional.

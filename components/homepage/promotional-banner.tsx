@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { promotionalBanner } from "@/data/homepage";
 import { Container } from "@/components/ui/container";
@@ -7,19 +8,35 @@ export function PromotionalBanner() {
   return (
     <section className="py-12 md:py-16">
       <Container>
-        <div className="relative overflow-hidden rounded-xl shadow-md">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-purple-900" />
-          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/5" />
-          <div className="absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-white/5" />
-          <div className="absolute right-1/4 top-1/2 h-32 w-32 -translate-y-1/2 rotate-45 bg-accent/10" />
-          <div className="relative flex flex-col items-start justify-center p-8 md:p-12 lg:p-16">
-            <h2 className="text-2xl font-semibold tracking-tight text-white md:text-3xl lg:text-4xl">
-              {promotionalBanner.title}
-            </h2>
-            <p className="mt-4 max-w-xl text-white/85 leading-relaxed">{promotionalBanner.description}</p>
-            <Button asChild size="lg" variant="accent" className="mt-8">
-              <Link href={promotionalBanner.buttonLink}>{promotionalBanner.buttonText}</Link>
-            </Button>
+        <div className="grid overflow-hidden rounded-2xl border border-border shadow-sm md:grid-cols-2">
+          <div className="relative min-h-[260px] md:min-h-[360px]">
+            <Image
+              src={promotionalBanner.image}
+              alt={promotionalBanner.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
+          <div className="relative flex flex-col justify-center overflow-hidden bg-primary p-8 text-white md:p-12">
+            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-secondary/25" />
+            <div className="pointer-events-none absolute -bottom-16 right-10 h-48 w-48 rotate-12 rounded-3xl bg-white/10" />
+            <div className="pointer-events-none absolute bottom-8 left-8 h-16 w-16 rounded-full border-4 border-white/15" />
+            <div className="relative">
+              <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+                {promotionalBanner.title}
+              </h2>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-white/90">
+                {promotionalBanner.description}
+              </p>
+              <Button
+                asChild
+                size="lg"
+                className="mt-8 bg-white text-primary hover:bg-soft-section hover:text-primary-hover"
+              >
+                <Link href={promotionalBanner.buttonLink}>{promotionalBanner.buttonText}</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </Container>

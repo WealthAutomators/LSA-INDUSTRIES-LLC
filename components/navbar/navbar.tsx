@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Menu, ShoppingBag, User, X } from "lucide-react";
+import { ChevronDown, Heart, Menu, ShoppingBag, User, X } from "lucide-react";
 import { company } from "@/data/company";
-import { navigationLinks } from "@/data/navigation";
+import { navigationLinks, utilityLinks } from "@/data/navigation";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { Container } from "@/components/ui/container";
@@ -20,40 +20,41 @@ export function Navbar() {
   return (
     <header className="border-b border-border bg-white">
       <Container>
-        <div className="flex h-14 items-center gap-4 lg:h-16">
+        <div className="flex h-16 items-center gap-4 lg:h-[4.25rem]">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
               src="/logo/logo.svg"
               alt={company.name}
-              width={220}
-              height={44}
+              width={240}
+              height={48}
               priority
-              className="h-10 w-auto sm:h-11 lg:h-12"
+              className="h-10 w-auto sm:h-11"
             />
           </Link>
 
-          <nav className="hidden flex-1 justify-center lg:flex">
+          <nav className="hidden flex-1 items-center justify-start lg:flex lg:pl-8">
             <ul className="flex items-center gap-0.5">
               {navigationLinks.map((link) => (
                 <li
-                  key={link.href}
+                  key={link.href + link.label}
                   className="relative"
                   onMouseEnter={() => link.children && setActiveDropdown(link.label)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <Link
                     href={link.href}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-primary/5 hover:text-primary"
+                    className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-foreground/90 transition-colors hover:bg-soft-section hover:text-primary"
                   >
                     {link.label}
+                    {link.children && <ChevronDown className="h-3.5 w-3.5 opacity-60" />}
                   </Link>
                   {link.children && activeDropdown === link.label && (
-                    <div className="absolute left-0 top-full z-50 mt-1 min-w-[210px] rounded-xl border border-border bg-white py-1.5 shadow-lg">
+                    <div className="absolute left-0 top-full z-50 mt-1 min-w-[200px] rounded-xl border border-border bg-white py-1.5 shadow-lg">
                       {link.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-3 py-2 text-sm text-foreground hover:bg-muted hover:text-primary"
+                          className="block px-3 py-2 text-sm text-foreground hover:bg-soft-section hover:text-primary"
                         >
                           {child.label}
                         </Link>
@@ -78,7 +79,7 @@ export function Navbar() {
             </Button>
 
             <Button variant="ghost" size="icon" asChild className="h-9 w-9">
-              <Link href="/profile" aria-label="Log in">
+              <Link href="/profile" aria-label="Account">
                 <User className="h-[18px] w-[18px]" />
               </Link>
             </Button>
@@ -94,7 +95,13 @@ export function Navbar() {
               </Link>
             </Button>
 
-            <Button variant="ghost" size="icon" className="h-9 w-9 lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9 lg:hidden"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+            >
               {mobileOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
             </Button>
           </div>
@@ -106,10 +113,10 @@ export function Navbar() {
           <Container className="py-3">
             <ul className="space-y-0.5">
               {navigationLinks.map((link) => (
-                <li key={link.href}>
+                <li key={link.href + link.label}>
                   <Link
                     href={link.href}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted"
+                    className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-soft-section"
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}
@@ -120,7 +127,7 @@ export function Navbar() {
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className="block rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-primary"
+                            className="block rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-soft-section hover:text-primary"
                             onClick={() => setMobileOpen(false)}
                           >
                             {child.label}
@@ -132,6 +139,18 @@ export function Navbar() {
                 </li>
               ))}
             </ul>
+            <div className="mt-3 flex flex-wrap gap-3 border-t border-border pt-3 md:hidden">
+              {utilityLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-xs font-medium text-muted-foreground hover:text-primary"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           </Container>
         </div>
       )}
