@@ -10,7 +10,7 @@ export function CustomerReviews() {
       <Container>
         <SectionHeading
           title="Customer Reviews"
-          subtitle="Real feedback from shoppers who found everyday essentials here."
+          subtitle="What customers say about the products they use every day."
           centered
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

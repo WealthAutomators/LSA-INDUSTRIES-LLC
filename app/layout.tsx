@@ -44,14 +44,6 @@ const organizationJsonLd = {
   description: company.description,
   email: company.email,
   url: "https://lsaindustriesllc.com",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.address.street,
-    addressLocality: company.address.city,
-    addressRegion: company.address.state,
-    postalCode: company.address.zip,
-    addressCountry: company.address.country,
-  },
 };
 
 export default function RootLayout({

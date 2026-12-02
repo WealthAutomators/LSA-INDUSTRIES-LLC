@@ -5,13 +5,6 @@ export const company = {
   description:
     "LSA INDUSTRIES LLC is a modern general merchandise marketplace offering practical products for home, work, and everyday life — curated for quality, value, and convenience.",
   email: "lsaindustriesllc@gmail.com",
-  address: {
-    street: "52 Family Ln",
-    city: "New Waverly",
-    state: "TX",
-    zip: "77358",
-    country: "United States",
-  },
   social: {
     instagram: "https://instagram.com/lsaindustriesllc",
     facebook: "https://facebook.com/lsaindustriesllc",
