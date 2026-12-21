@@ -46,7 +46,6 @@ npm run start   # Start production server
 
 - **Name:** LSA INDUSTRIES LLC
 - **Email:** lsaindustriesllc@gmail.com
-- **Address:** 52 Family Ln, New Waverly, TX 77358
 
 ## Notes
 
